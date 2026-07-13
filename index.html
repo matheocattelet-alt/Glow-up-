@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>GLOW UP — 90 Jours</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#15181a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #15181a;
+    --bg-elev: #1f2422;
+    --card: #242a26;
+    --card-line: #333b34;
+    --brass: #c9a24a;
+    --brass-dim: #8a7239;
+    --sage: #6b9080;
+    --text: #eee9dd;
+    --text-dim: #9aa39a;
+    --danger: #b5624a;
+    --radius: 14px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  html,body{margin:0; padding:0; height:100%; background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; overscroll-behavior-y:none;}
+  #app{display:flex; flex-direction:column; height:100vh; max-width:520px; margin:0 auto; position:relative;}
+
+  header.topbar{
+    padding:18px 20px 14px;
+    background:linear-gradient(180deg, var(--bg-elev), var(--bg));
+    border-bottom:1px solid var(--card-line);
+    flex-shrink:0;
+  }
+  header.topbar .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; letter-spacing:2px; color:var(--brass); text-transform:uppercase;
+  }
+  header.topbar h1{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:32px; letter-spacing:1px; margin:2px 0 0; line-height:1;
+  }
+  header.topbar .datepill{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text-dim); margin-top:6px;
+  }
+
+  main{flex:1; overflow-y:auto; padding:18px 16px 100px; -webkit-overflow-scrolling:touch;}
+  .panel{display:none;}
+  .panel.active{display:block; animation:fadein .25s ease;}
+  @keyframes fadein{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  section.block{margin-bottom:26px;}
+  section.block h2{
+    font-family:'Bebas Neue', sans-serif; font-size:22px; letter-spacing:.5px;
+    color:var(--brass); margin:0 0 10px; display:flex; align-items:center; gap:8px;
+  }
+  .subnote{font-size:12.5px; color:var(--text-dim); margin:-6px 0 14px; line-height:1.5;}
+
+  /* --- Progress ring (signature element) --- */
+  .ring-wrap{display:flex; align-items:center; gap:18px; background:var(--card); border:1px solid var(--card-line); border-radius:var(--radius); padding:18px; margin-bottom:18px;}
+  .ring{width:84px; height:84px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; position:relative; background:conic-gradient(var(--brass) calc(var(--pct) * 1%), #333b34 0);}
+  .ring::before{content:''; position:absolute; width:64px; height:64px; border-radius:50%; background:var(--card);}
+  .ring span{position:relative; font-family:'JetBrains Mono', monospace; font-weight:700; font-size:17px; z-index:1;}
+  .ring-txt strong{font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:.5px; display:block;}
+  .ring-txt span{font-size:12.5px; color:var(--text-dim);}
+
+  /* --- Checklist items --- */
+  ul.checklist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+  ul.checklist li{
+    display:flex; align-items:center; gap:12px;
+    background:var(--card); border:1px solid var(--card-line); border-radius:10px; padding:12px 12px;
+  }
+  ul.checklist li.done{opacity:.55;}
+  ul.checklist li label{flex:1; font-size:14.5px; line-height:1.4; cursor:pointer;}
+  ul.checklist li.done label{text-decoration:line-through; text-decoration-color:var(--sage);}
+  .chk{
+    width:22px; height:22px; border-radius:6px; border:2px solid var(--brass-dim); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; background:transparent;
+  }
+  .chk.checked{background:var(--sage); border-color:var(--sage);}
+  .chk.checked::after{content:'✓'; color:#0f1210; font-size:13px; font-weight:700;}
+  .del-btn{background:none; border:none; color:var(--text-dim); font-size:18px; cursor:pointer; padding:2px 6px; line-height:1;}
+  .del-btn:active{color:var(--danger);}
+
+  .add-row{display:flex; gap:8px; margin-top:12px;}
+  .add-row input{
+    flex:1; background:var(--bg-elev); border:1px solid var(--card-line); color:var(--text);
+    border-radius:10px; padding:11px 12px; font-size:14px; font-family:'Inter',sans-serif;
+  }
+  .add-row input:focus{outline:none; border-color:var(--brass);}
+  .btn{
+    border:none; border-radius:10px; padding:11px 16px; font-family:'Inter',sans-serif; font-weight:600;
+    font-size:13.5px; cursor:pointer;
+  }
+  .btn-brass{background:var(--brass); color:#1a1a15;}
+  .btn-ghost{background:transparent; border:1px solid var(--card-line); color:var(--text-dim);}
+  .btn-block{width:100%; margin-top:14px;}
+  .btn-row{display:flex; gap:10px; margin-top:14px;}
+  .btn-row .btn{flex:1;}
+
+  /* --- Exercise cards --- */
+  .ex-card{background:var(--card); border:1px solid var(--card-line); border-radius:var(--radius); margin-bottom:10px; overflow:hidden;}
+  .ex-head{padding:14px 14px 10px; display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+  .ex-head h3{font-family:'Bebas Neue',sans-serif; font-size:19px; letter-spacing:.3px; margin:0;}
+  .ex-tag{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--sage); white-space:nowrap; margin-top:3px; display:block;}
+  .ex-sr{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--brass); text-align:right; flex-shrink:0;}
+  .ex-sr small{display:block; color:var(--text-dim); font-size:10px; letter-spacing:1px;}
+  details.ex-details{border-top:1px solid var(--card-line);}
+  details.ex-details summary{padding:10px 14px; font-size:12.5px; color:var(--text-dim); cursor:pointer; list-style:none; display:flex; align-items:center; gap:6px;}
+  details.ex-details summary::-webkit-details-marker{display:none;}
+  details.ex-details summary::before{content:'▸'; color:var(--brass); transition:transform .15s;}
+  details.ex-details[open] summary::before{transform:rotate(90deg);}
+  details.ex-details p{padding:0 14px 14px; margin:0; font-size:13.5px; line-height:1.6; color:var(--text);}
+  .rest-note{font-size:12px; color:var(--text-dim); margin-top:6px;}
+
+  /* --- Info cards (soins / alimentation) --- */
+  .info-card{background:var(--card); border:1px solid var(--card-line); border-radius:var(--radius); padding:14px; margin-bottom:10px;}
+  .info-card h3{font-family:'Bebas Neue',sans-serif; font-size:18px; margin:0 0 6px; letter-spacing:.3px; color:var(--text);}
+  .info-card p{margin:0; font-size:13.5px; line-height:1.55; color:var(--text-dim);}
+  .info-card .freq{display:inline-block; margin-top:8px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--brass); border:1px solid var(--brass-dim); border-radius:20px; padding:3px 10px;}
+
+  table.priority{width:100%; border-collapse:collapse; font-size:13px;}
+  table.priority th, table.priority td{padding:9px 6px; text-align:left; border-bottom:1px solid var(--card-line);}
+  table.priority th{color:var(--text-dim); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.5px;}
+  table.priority td.stars{color:var(--brass); white-space:nowrap;}
+
+  /* --- Suivi form --- */
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .form-grid label{font-size:11.5px; color:var(--text-dim); display:block; margin-bottom:4px;}
+  .form-grid input, textarea{
+    width:100%; background:var(--bg-elev); border:1px solid var(--card-line); color:var(--text);
+    border-radius:10px; padding:10px 11px; font-size:14px; font-family:'JetBrains Mono',monospace;
+  }
+  textarea{font-family:'Inter',sans-serif; resize:vertical; min-height:60px;}
+  .full{grid-column:1 / -1;}
+  .log-entry{background:var(--card); border:1px solid var(--card-line); border-radius:12px; padding:12px 14px; margin-bottom:8px;}
+  .log-entry .lg-top{display:flex; justify-content:space-between; align-items:center;}
+  .log-entry .lg-date{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--brass);}
+  .log-entry .lg-stats{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--text-dim); margin-top:6px;}
+  .log-entry .lg-notes{font-size:13px; margin-top:6px; color:var(--text);}
+  .empty-hint{font-size:13px; color:var(--text-dim); text-align:center; padding:24px 10px; border:1px dashed var(--card-line); border-radius:12px;}
+
+  /* --- Bottom nav --- */
+  nav.bottomnav{
+    position:absolute; bottom:0; left:0; right:0; max-width:520px; margin:0 auto;
+    display:flex; background:var(--bg-elev); border-top:1px solid var(--card-line);
+    padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+  }
+  nav.bottomnav button{
+    flex:1; background:none; border:none; color:var(--text-dim); display:flex; flex-direction:column;
+    align-items:center; gap:3px; padding:6px 2px; cursor:pointer; font-family:'Inter',sans-serif;
+  }
+  nav.bottomnav button .ic{font-size:19px;}
+  nav.bottomnav button .lb{font-size:9.5px; letter-spacing:.3px;}
+  nav.bottomnav button.active{color:var(--brass);}
+
+  .goal-list{list-style:none; margin:0; padding:0;}
+  .goal-list li{padding:10px 0; border-bottom:1px solid var(--card-line); font-size:14px; display:flex; gap:10px;}
+  .goal-list li::before{content:'✔'; color:var(--sage);}
+  .duration-banner{background:linear-gradient(135deg, var(--card), var(--bg-elev)); border:1px solid var(--brass-dim); border-radius:var(--radius); padding:16px; font-size:13px; line-height:1.6; color:var(--text-dim); margin-bottom:18px;}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="eyebrow">Plan personnel</div>
+    <h1>GLOW UP — 90 JOURS</h1>
+    <div class="datepill" id="today-label">—</div>
+  </header>
+
+  <main>
+
+    <!-- TAB 1: AUJOURD'HUI -->
+    <div class="panel active" data-panel="today">
+      <section class="block">
+        <div class="ring-wrap">
+          <div class="ring" id="ring" style="--pct:0"><span id="ring-pct">0%</span></div>
+          <div class="ring-txt">
+            <strong id="ring-count">0 / 0</strong>
+            <span>cases cochées aujourd'hui</span>
+          </div>
+        </div>
+        <h2>✅ Checklist du jour</h2>
+        <p class="subnote">Se remet à zéro automatiquement chaque jour pour que tu recoches tout le lendemain. Ajoute ou supprime des tâches librement.</p>
+        <ul class="checklist" id="checklist-list"></ul>
+        <div class="add-row">
+          <input type="text" id="new-item-input" placeholder="Ajouter une tâche...">
+          <button class="btn btn-brass" id="add-item-btn">Ajouter</button>
+        </div>
+        <button class="btn btn-ghost btn-block" id="reset-btn">↺ Réinitialiser maintenant</button>
+      </section>
+    </div>
+
+    <!-- TAB 2: MUSCULATION -->
+    <div class="panel" data-panel="muscu">
+      <section class="block">
+        <h2>💪 Séance Glow Up</h2>
+        <p class="subnote">2 séances par semaine. Repos : 1 min 30 à 2 min entre les séries.</p>
+        <div id="ex-list"></div>
+      </section>
+      <section class="block">
+        <h2>🏋️ Muscles prioritaires</h2>
+        <table class="priority">
+          <thead><tr><th>Priorité</th><th>Muscle</th><th>Pourquoi</th></tr></thead>
+          <tbody id="priority-body"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- TAB 3: SOINS -->
+    <div class="panel" data-panel="soins">
+      <section class="block">
+        <h2>🧴 Soins &amp; Style</h2>
+        <div id="soins-list"></div>
+      </section>
+    </div>
+
+    <!-- TAB 4: ALIMENTATION -->
+    <div class="panel" data-panel="food">
+      <section class="block">
+        <h2>🍽️ Alimentation</h2>
+        <p class="subnote">À chaque repas, essaie de réunir les 4 groupes ci-dessous.</p>
+        <div id="food-list"></div>
+      </section>
+    </div>
+
+    <!-- TAB 5: SUIVI -->
+    <div class="panel" data-panel="suivi">
+      <section class="block">
+        <h2>📈 Suivi mensuel</h2>
+        <p class="subnote">Photo (même lumière, même angle), poids, mesures et performances — une fois par mois.</p>
+        <div class="form-grid">
+          <div><label>Poids (kg)</label><input type="number" id="in-poids" inputmode="decimal"></div>
+          <div><label>Épaules (cm)</label><input type="number" id="in-epaules" inputmode="decimal"></div>
+          <div><label>Poitrine (cm)</label><input type="number" id="in-poitrine" inputmode="decimal"></div>
+          <div><label>Tractions max</label><input type="number" id="in-tractions" inputmode="numeric"></div>
+          <div class="full"><label>Notes / ressenti</label><textarea id="in-notes" placeholder="Ex: peau plus nette, plus à l'aise dans les tractions..."></textarea></div>
+        </div>
+        <button class="btn btn-brass btn-block" id="save-log-btn">📷 Enregistrer l'entrée du mois</button>
+      </section>
+      <section class="block">
+        <h2>Historique</h2>
+        <div id="log-list"></div>
+      </section>
+    </div>
+
+    <!-- TAB 6: OBJECTIFS -->
+    <div class="panel" data-panel="goals">
+      <section class="block">
+        <div class="duration-banner">
+          Résultats visibles dès <strong>3 mois</strong> en suivant sérieusement le programme. En continuant sur <strong>6 à 12 mois</strong>, la transformation physique devient très marquée, tout en restant naturelle.
+        </div>
+        <h2>🎯 Objectif après 90 jours</h2>
+        <ul class="goal-list" id="goal-list"></ul>
+      </section>
+    </div>
+
+  </main>
+
+  <nav class="bottomnav">
+    <button data-tab="today" class="active"><span class="ic">🏠</span><span class="lb">Aujourd'hui</span></button>
+    <button data-tab="muscu"><span class="ic">💪</span><span class="lb">Muscu</span></button>
+    <button data-tab="soins"><span class="ic">🧴</span><span class="lb">Soins</span></button>
+    <button data-tab="food"><span class="ic">🍽️</span><span class="lb">Alim.</span></button>
+    <button data-tab="suivi"><span class="ic">📈</span><span class="lb">Suivi</span></button>
+    <button data-tab="goals"><span class="ic">🎯</span><span class="lb">Objectifs</span></button>
+  </nav>
+</div>
+
+<script>
+(function(){
+  const todayStr = () => {
+    const d = new Date();
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  };
+  const dateLabel = () => new Date().toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
+  document.getElementById('today-label').textContent = dateLabel().replace(/^./, c=>c.toUpperCase());
+
+  // ---------- Storage helpers (100% local au téléphone, aucun compte requis) ----------
+  async function storageGet(key, fallback){
+    try{
+      const v = localStorage.getItem(key);
+      return v ? JSON.parse(v) : fallback;
+    }catch(e){ return fallback; }
+  }
+  async function storageSet(key, value){
+    try{ localStorage.setItem(key, JSON.stringify(value)); }
+    catch(e){ console.error('storage error', key, e); }
+  }
+
+  // ---------- Default data ----------
+  const DEFAULT_ITEMS = [
+    "Boire un grand verre d'eau au réveil",
+    "Routine visage du matin (nettoyant, hydratant, SPF 50)",
+    "Petit-déjeuner riche en protéines",
+    "Se coiffer",
+    "Parfum léger (1-2 pulvérisations)",
+    "Boire ~2L d'eau dans la journée",
+    "Baume à lèvres (2-3 fois)",
+    "Faire la séance si prévue aujourd'hui",
+    "Routine visage du soir (nettoyant, sérum, hydratant)",
+    "Brosser les dents",
+    "Préparer les vêtements du lendemain",
+    "Dormir à heure régulière (8-9h)"
+  ];
+
+  const EXERCISES = [
+    {name:"Tractions", sets:"4", reps:"6 à 10", muscle:"Dos, épaules, biceps",
+     how:"Suspends-toi à la barre, paumes vers toi ou vers l'avant, mains un peu plus larges que les épaules. Tire en amenant le menton au-dessus de la barre, coudes vers le bas et l'arrière, puis redescends en contrôlant jusqu'à extension complète des bras. Évite de te balancer, garde le gainage serré."},
+    {name:"Dips", sets:"4", reps:"8 à 12", muscle:"Pectoraux, triceps",
+     how:"En appui sur des barres parallèles, bras tendus. Descends en pliant les coudes jusqu'à ce que les bras forment environ 90°, buste légèrement penché en avant pour cibler les pectoraux, puis repousse jusqu'à extension complète sans verrouiller brutalement les coudes."},
+    {name:"Pompes pieds surélevés", sets:"3", reps:"10 à 15", muscle:"Haut des pectoraux",
+     how:"Place les pieds sur un banc ou une chaise, mains au sol un peu plus larges que les épaules. Descends la poitrine vers le sol en gardant le corps aligné (pas de dos creusé), puis repousse. L'élévation des pieds déplace le travail vers le haut des pectoraux."},
+    {name:"Pike Push-ups", sets:"3", reps:"8 à 12", muscle:"Épaules",
+     how:"En position de V inversé, mains au sol, hanches hautes, jambes presque tendues. Plie les coudes pour amener le sommet du crâne vers le sol entre les mains, puis repousse. Plus les hanches sont hautes, plus le travail se concentre sur les épaules."},
+    {name:"Élévations latérales", sets:"4", reps:"15", muscle:"Épaules (largeur)",
+     how:"Un haltère dans chaque main, bras le long du corps, léger angle aux coudes. Lève les bras sur les côtés jusqu'à hauteur des épaules, coudes légèrement plus hauts que les poignets, puis redescends lentement. Évite d'utiliser l'élan du corps."},
+    {name:"Shrugs", sets:"4", reps:"15", muscle:"Trapèzes",
+     how:"Haltères ou barre en main, bras tendus le long du corps. Hausse les épaules le plus haut possible vers les oreilles sans plier les coudes, marque une courte pause en haut, puis redescends en contrôlant."},
+    {name:"Exercices du cou", sets:"3", reps:"15 dans chaque direction", muscle:"Cou",
+     how:"Assis ou debout, effectue des mouvements lents de flexion/extension et de rotation de la tête, ou utilise la résistance de ta main contre le front/les côtés du crâne. Reste toujours lent et contrôlé, jamais de à-coups."},
+    {name:"Gainage", sets:"3", reps:"1 min", muscle:"Abdominaux et posture",
+     how:"En appui sur les avant-bras et les pointes de pieds, corps parfaitement aligné de la tête aux talons, abdos et fessiers contractés. Respire normalement, évite de creuser le bas du dos ou de lever les hanches."}
+  ];
+
+  const PRIORITY = [
+    ["⭐⭐⭐⭐⭐","Épaules","Donnent un effet plus large et plus masculin."],
+    ["⭐⭐⭐⭐⭐","Dos","Crée une silhouette en V."],
+    ["⭐⭐⭐⭐☆","Haut des pectoraux","Remplit le haut du torse et améliore la posture."],
+    ["⭐⭐⭐⭐☆","Trapèzes","Donnent un aspect plus puissant."],
+    ["⭐⭐⭐⭐☆","Cou","Met davantage la mâchoire en valeur."]
+  ];
+
+  const SOINS = [
+    {icon:"💇", title:"Coiffure", freq:"Toutes les 3 à 5 semaines", text:"Low Taper Fade ou Low Fade avec dessus texturé. Retour chez le coiffeur régulièrement pour garder la coupe nette. Objectif : affiner le visage et paraître plus mature."},
+    {icon:"🧔", title:"Barbe", freq:"Tous les 2 à 3 jours", text:"Raser tant qu'elle est clairsemée. Si elle devient plus dense plus tard, la laisser pousser proprement. Objectif : un visage plus net."},
+    {icon:"🧼", title:"Peau — matin", freq:"Tous les matins", text:"Nettoyant → crème hydratante → crème solaire SPF 50."},
+    {icon:"🌙", title:"Peau — soir", freq:"Tous les soirs", text:"Nettoyant → sérum (niacinamide ou acide salicylique) → crème hydratante."},
+    {icon:"💋", title:"Lèvres", freq:"2 à 3 fois par jour", text:"Appliquer un baume à lèvres pour éviter les lèvres sèches."},
+    {icon:"👀", title:"Sourcils", freq:"Toutes les 2 semaines", text:"Retirer uniquement les petits poils isolés et les brosser. Objectif : ouvrir le regard sans changer leur forme."},
+    {icon:"🚿", title:"Hygiène", freq:"Tous les jours", text:"Douche, dents, déodorant, parfum léger. Toujours être propre et soigné."},
+    {icon:"😴", title:"Sommeil", freq:"Chaque nuit", text:"Dormir 8 à 9 heures si possible, pour favoriser la récupération, la peau et la croissance musculaire."},
+    {icon:"💧", title:"Hydratation", freq:"Tous les jours", text:"Boire environ 2 litres d'eau pour une meilleure peau, de meilleures performances et une meilleure récupération."}
+  ];
+
+  const FOOD = [
+    {icon:"🥩", title:"Protéines", text:"Poulet, œufs, poisson, thon, steak haché, fromage blanc..."},
+    {icon:"🍚", title:"Glucides", text:"Riz, pâtes, pommes de terre, flocons d'avoine..."},
+    {icon:"🥑", title:"Bonnes graisses", text:"Huile d'olive, avocat, amandes, noix..."},
+    {icon:"🥦", title:"Légumes / fruits", text:"À inclure à chaque repas si possible."}
+  ];
+
+  const GOALS = [
+    "Une peau plus propre",
+    "Une coiffure qui met le visage en valeur",
+    "Des épaules plus larges",
+    "Un dos plus en V",
+    "Une meilleure posture",
+    "Un visage qui paraît plus mature et harmonieux",
+    "Plus de confiance en soi"
+  ];
+
+  // ---------- Render static tabs ----------
+  document.getElementById('ex-list').innerHTML = EXERCISES.map(ex => `
+    <div class="ex-card">
+      <div class="ex-head">
+        <div>
+          <h3>${ex.name}</h3>
+          <span class="ex-tag">${ex.muscle}</span>
+        </div>
+        <div class="ex-sr">${ex.sets} x ${ex.reps}<small>SÉRIES x REPS</small></div>
+      </div>
+      <details class="ex-details"><summary>Comment faire l'exercice</summary><p>${ex.how}</p></details>
+    </div>
+  `).join('') + '<p class="rest-note">Repos conseillé : 1 min 30 à 2 min entre les séries.</p>';
+
+  document.getElementById('priority-body').innerHTML = PRIORITY.map(p => `
+    <tr><td class="stars">${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td></tr>
+  `).join('');
+
+  document.getElementById('soins-list').innerHTML = SOINS.map(s => `
+    <div class="info-card">
+      <h3>${s.icon} ${s.title}</h3>
+      <p>${s.text}</p>
+      <span class="freq">${s.freq}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('food-list').innerHTML = FOOD.map(f => `
+    <div class="info-card"><h3>${f.icon} ${f.title}</h3><p>${f.text}</p></div>
+  `).join('');
+
+  document.getElementById('goal-list').innerHTML = GOALS.map(g => `<li>${g}</li>`).join('');
+
+  // ---------- Tab switching ----------
+  document.querySelectorAll('nav.bottomnav button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('nav.bottomnav button').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector(`.panel[data-panel="${btn.dataset.tab}"]`).classList.add('active');
+    });
+  });
+
+  // ---------- Checklist logic ----------
+  let items = [];       // [{id, label}]
+  let checkedMap = {};  // {id: true}
+
+  function renderChecklist(){
+    const list = document.getElementById('checklist-list');
+    if(items.length === 0){
+      list.innerHTML = '<div class="empty-hint">Aucune tâche. Ajoute-en une ci-dessous 👇</div>';
+    } else {
+      list.innerHTML = items.map(it => `
+        <li class="${checkedMap[it.id] ? 'done' : ''}" data-id="${it.id}">
+          <button class="chk ${checkedMap[it.id] ? 'checked' : ''}" data-id="${it.id}"></button>
+          <label data-id="${it.id}">${it.label}</label>
+          <button class="del-btn" data-id="${it.id}">✕</button>
+        </li>
+      `).join('');
+    }
+    const total = items.length;
+    const done = items.filter(it => checkedMap[it.id]).length;
+    const pct = total === 0 ? 0 : Math.round((done/total)*100);
+    document.getElementById('ring').style.setProperty('--pct', pct);
+    document.getElementById('ring-pct').textContent = pct + '%';
+    document.getElementById('ring-count').textContent = done + ' / ' + total;
+  }
+
+  function toggleItem(id){
+    checkedMap[id] = !checkedMap[id];
+    storageSet('checklist-state', { date: todayStr(), checked: checkedMap });
+    renderChecklist();
+  }
+
+  function deleteItem(id){
+    items = items.filter(it => it.id !== id);
+    delete checkedMap[id];
+    storageSet('checklist-items', items);
+    storageSet('checklist-state', { date: todayStr(), checked: checkedMap });
+    renderChecklist();
+  }
+
+  function addItem(label){
+    if(!label.trim()) return;
+    const id = 'i' + Date.now();
+    items.push({ id, label: label.trim() });
+    storageSet('checklist-items', items);
+    renderChecklist();
+  }
+
+  function resetChecklist(){
+    checkedMap = {};
+    storageSet('checklist-state', { date: todayStr(), checked: checkedMap });
+    renderChecklist();
+  }
+
+  document.getElementById('checklist-list').addEventListener('click', (e) => {
+    const id = e.target.dataset.id;
+    if(!id) return;
+    if(e.target.classList.contains('chk') || e.target.tagName === 'LABEL'){ toggleItem(id); }
+    else if(e.target.classList.contains('del-btn')){ deleteItem(id); }
+  });
+
+  document.getElementById('add-item-btn').addEventListener('click', () => {
+    const input = document.getElementById('new-item-input');
+    addItem(input.value);
+    input.value = '';
+  });
+  document.getElementById('new-item-input').addEventListener('keydown', (e) => {
+    if(e.key === 'Enter'){
+      addItem(e.target.value);
+      e.target.value = '';
+    }
+  });
+  document.getElementById('reset-btn').addEventListener('click', resetChecklist);
+
+  async function initChecklist(){
+    items = await storageGet('checklist-items', DEFAULT_ITEMS.map((label,i) => ({ id:'i'+i, label })));
+    const state = await storageGet('checklist-state', null);
+    if(state && state.date === todayStr()){
+      checkedMap = state.checked || {};
+    } else {
+      checkedMap = {};
+      await storageSet('checklist-state', { date: todayStr(), checked: {} });
+    }
+    renderChecklist();
+  }
+
+  // ---------- Suivi (monthly log) ----------
+  let logs = [];
+
+  function renderLogs(){
+    const el = document.getElementById('log-list');
+    if(logs.length === 0){
+      el.innerHTML = '<div class="empty-hint">Pas encore de bilan enregistré. Ajoute le premier ci-dessus.</div>';
+      return;
+    }
+    el.innerHTML = logs.slice().reverse().map(l => `
+      <div class="log-entry">
+        <div class="lg-top"><span class="lg-date">${l.date}</span></div>
+        <div class="lg-stats">${l.poids ? l.poids+' kg · ' : ''}${l.epaules ? 'épaules '+l.epaules+'cm · ' : ''}${l.poitrine ? 'poitrine '+l.poitrine+'cm · ' : ''}${l.tractions ? l.tractions+' tractions max' : ''}</div>
+        ${l.notes ? `<div class="lg-notes">${l.notes}</div>` : ''}
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('save-log-btn').addEventListener('click', async () => {
+    const entry = {
+      date: new Date().toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric' }),
+      poids: document.getElementById('in-poids').value,
+      epaules: document.getElementById('in-epaules').value,
+      poitrine: document.getElementById('in-poitrine').value,
+      tractions: document.getElementById('in-tractions').value,
+      notes: document.getElementById('in-notes').value
+    };
+    logs.push(entry);
+    await storageSet('suivi-logs', logs);
+    renderLogs();
+    ['in-poids','in-epaules','in-poitrine','in-tractions','in-notes'].forEach(id => document.getElementById(id).value = '');
+  });
+
+  async function initLogs(){
+    logs = await storageGet('suivi-logs', []);
+    renderLogs();
+  }
+
+  // ---------- Init ----------
+  initChecklist();
+  initLogs();
+})();
+</script>
+</body>
+</html>
