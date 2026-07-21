@@ -103,6 +103,22 @@
   .btn-row{display:flex; gap:10px; margin-top:14px;}
   .btn-row .btn{flex:1;}
 
+  /* --- Day tabs (programme musculation) --- */
+  .day-tabs{display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; margin-bottom:12px; -webkit-overflow-scrolling:touch;}
+  .day-tabs::-webkit-scrollbar{display:none;}
+  .day-tabs button{
+    flex-shrink:0; background:var(--card); border:1px solid var(--card-line); color:var(--text-dim);
+    border-radius:20px; padding:8px 14px; font-family:'JetBrains Mono',monospace; font-size:12px;
+    font-weight:700; cursor:pointer;
+  }
+  .day-tabs button.active{background:var(--brass); border-color:var(--brass); color:#1a1a15;}
+  .day-groups{font-size:12.5px; color:var(--sage); font-family:'JetBrains Mono',monospace; margin-bottom:14px; letter-spacing:.3px;}
+  .rest-card{background:var(--card); border:1px solid var(--card-line); border-radius:var(--radius); padding:18px; text-align:center;}
+  .rest-card .ic{font-size:28px; display:block; margin-bottom:8px;}
+  .rest-card h3{font-family:'Bebas Neue',sans-serif; font-size:19px; margin:0 0 6px; color:var(--brass);}
+  .rest-card p{margin:0; font-size:13.5px; color:var(--text-dim); line-height:1.5;}
+  .cardio-note{background:var(--card); border:1px dashed var(--card-line); border-radius:12px; padding:12px 14px; font-size:13px; color:var(--text-dim); margin-top:4px;}
+
   /* --- Exercise cards --- */
   .ex-card{background:var(--card); border:1px solid var(--card-line); border-radius:var(--radius); margin-bottom:10px; overflow:hidden;}
   .ex-head{padding:14px 14px 10px; display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
@@ -199,9 +215,12 @@
     <!-- TAB 2: MUSCULATION -->
     <div class="panel" data-panel="muscu">
       <section class="block">
-        <h2>💪 Séance Glow Up</h2>
-        <p class="subnote">2 séances par semaine. Repos : 1 min 30 à 2 min entre les séries.</p>
+        <h2>💪 Programme de la semaine</h2>
+        <p class="subnote">Chaque groupe musculaire est travaillé 3 fois par semaine, avec des jours de repos pour bien récupérer. Repos entre les séries : 1 min 30 à 2 min.</p>
+        <div class="day-tabs" id="day-tabs"></div>
+        <div class="day-groups" id="day-groups"></div>
         <div id="ex-list"></div>
+        <div id="rest-card"></div>
       </section>
       <section class="block">
         <h2>🏋️ Muscles prioritaires</h2>
@@ -309,24 +328,46 @@
     "Dormir à heure régulière (8-9h)"
   ];
 
-  const EXERCISES = [
-    {name:"Tractions", sets:"4", reps:"6 à 10", muscle:"Dos, épaules, biceps",
+  const EXERCISES = {
+    tractions: {name:"Tractions", sets:"4", reps:"6 à 10", muscle:"Dos, épaules, biceps",
      how:"Suspends-toi à la barre, paumes vers toi ou vers l'avant, mains un peu plus larges que les épaules. Tire en amenant le menton au-dessus de la barre, coudes vers le bas et l'arrière, puis redescends en contrôlant jusqu'à extension complète des bras. Évite de te balancer, garde le gainage serré."},
-    {name:"Dips", sets:"4", reps:"8 à 12", muscle:"Pectoraux, triceps",
+    dips: {name:"Dips", sets:"4", reps:"8 à 12", muscle:"Pectoraux, triceps",
      how:"En appui sur des barres parallèles, bras tendus. Descends en pliant les coudes jusqu'à ce que les bras forment environ 90°, buste légèrement penché en avant pour cibler les pectoraux, puis repousse jusqu'à extension complète sans verrouiller brutalement les coudes."},
-    {name:"Pompes pieds surélevés", sets:"3", reps:"10 à 15", muscle:"Haut des pectoraux",
+    pompes: {name:"Pompes pieds surélevés", sets:"3", reps:"10 à 15", muscle:"Haut des pectoraux",
      how:"Place les pieds sur un banc ou une chaise, mains au sol un peu plus larges que les épaules. Descends la poitrine vers le sol en gardant le corps aligné (pas de dos creusé), puis repousse. L'élévation des pieds déplace le travail vers le haut des pectoraux."},
-    {name:"Pike Push-ups", sets:"3", reps:"8 à 12", muscle:"Épaules",
+    pike: {name:"Pike Push-ups", sets:"3", reps:"8 à 12", muscle:"Épaules",
      how:"En position de V inversé, mains au sol, hanches hautes, jambes presque tendues. Plie les coudes pour amener le sommet du crâne vers le sol entre les mains, puis repousse. Plus les hanches sont hautes, plus le travail se concentre sur les épaules."},
-    {name:"Élévations latérales", sets:"4", reps:"15", muscle:"Épaules (largeur)",
+    lateral: {name:"Élévations latérales", sets:"4", reps:"15", muscle:"Épaules (largeur)",
      how:"Un haltère dans chaque main, bras le long du corps, léger angle aux coudes. Lève les bras sur les côtés jusqu'à hauteur des épaules, coudes légèrement plus hauts que les poignets, puis redescends lentement. Évite d'utiliser l'élan du corps."},
-    {name:"Shrugs", sets:"4", reps:"15", muscle:"Trapèzes",
+    shrugs: {name:"Shrugs", sets:"4", reps:"15", muscle:"Trapèzes",
      how:"Haltères ou barre en main, bras tendus le long du corps. Hausse les épaules le plus haut possible vers les oreilles sans plier les coudes, marque une courte pause en haut, puis redescends en contrôlant."},
-    {name:"Exercices du cou", sets:"3", reps:"15 dans chaque direction", muscle:"Cou",
+    neck: {name:"Exercices du cou", sets:"3", reps:"15 dans chaque direction", muscle:"Cou",
      how:"Assis ou debout, effectue des mouvements lents de flexion/extension et de rotation de la tête, ou utilise la résistance de ta main contre le front/les côtés du crâne. Reste toujours lent et contrôlé, jamais de à-coups."},
-    {name:"Gainage", sets:"3", reps:"1 min", muscle:"Abdominaux et posture",
-     how:"En appui sur les avant-bras et les pointes de pieds, corps parfaitement aligné de la tête aux talons, abdos et fessiers contractés. Respire normalement, évite de creuser le bas du dos ou de lever les hanches."}
-  ];
+    plank: {name:"Gainage", sets:"3", reps:"1 min", muscle:"Abdominaux et posture",
+     how:"En appui sur les avant-bras et les pointes de pieds, corps parfaitement aligné de la tête aux talons, abdos et fessiers contractés. Respire normalement, évite de creuser le bas du dos ou de lever les hanches."},
+    squats: {name:"Squats", sets:"4", reps:"12 à 15", muscle:"Cuisses, fessiers",
+     how:"Pieds écartés largeur d'épaules, pointes légèrement vers l'extérieur. Descends en poussant les hanches vers l'arrière comme pour t'asseoir sur une chaise, dos droit, jusqu'à ce que les cuisses soient parallèles au sol, puis repousse par les talons pour remonter."},
+    fentes: {name:"Fentes", sets:"3", reps:"12 par jambe", muscle:"Cuisses, fessiers",
+     how:"Fais un grand pas en avant, descends jusqu'à ce que les deux genoux forment un angle proche de 90°, genou arrière proche du sol sans le toucher. Pousse sur la jambe avant pour revenir à la position de départ, puis alterne les jambes."},
+    mollets: {name:"Extensions mollets", sets:"4", reps:"20", muscle:"Mollets",
+     how:"Debout, pieds à plat ou avant-pieds sur un rebord. Monte le plus haut possible sur la pointe des pieds, marque une pause en haut, puis redescends lentement jusqu'à sentir l'étirement."},
+    curl: {name:"Curl biceps", sets:"4", reps:"10 à 12", muscle:"Biceps",
+     how:"Un haltère dans chaque main, bras tendus le long du corps, coudes fixes contre le buste. Plie les coudes pour remonter les haltères vers les épaules sans balancer le dos, puis redescends en contrôlant jusqu'à extension complète."},
+    triceps: {name:"Extensions triceps", sets:"4", reps:"10 à 12", muscle:"Triceps",
+     how:"Haltère tenu à deux mains au-dessus de la tête, bras tendus. Plie les coudes pour descendre le haltère derrière la tête en gardant les coudes fixes et proches des oreilles, puis repousse jusqu'à extension complète."}
+  };
+
+  const PROGRAM = {
+    "Lundi":    { type:"training", groups:"Épaules · Dos · Haut des pectoraux · Cou", exercises:["tractions","dips","pompes","pike","lateral","shrugs","neck","plank"] },
+    "Mardi":    { type:"training", groups:"Jambes · Abdominaux · Cardio léger", exercises:["squats","fentes","mollets","plank"], cardio:true },
+    "Mercredi": { type:"training", groups:"Épaules · Dos · Haut des pectoraux · Cou", exercises:["tractions","dips","pompes","pike","lateral","shrugs","neck","plank"] },
+    "Jeudi":    { type:"rest_active", text:"Repos actif : marche, étirements et mobilité. Pas de séries ni de charges, juste de quoi faire circuler le sang et assouplir les muscles travaillés la veille." },
+    "Vendredi": { type:"training", groups:"Épaules · Dos · Haut des pectoraux · Cou", exercises:["tractions","dips","pompes","pike","lateral","shrugs","neck","plank"] },
+    "Samedi":   { type:"training", groups:"Bras · Abdominaux · Cardio léger", exercises:["curl","triceps","plank"], cardio:true },
+    "Dimanche": { type:"rest", text:"Repos complet. Aucune séance : c'est pendant le repos que les muscles se réparent et se développent." }
+  };
+  const DAY_ORDER = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+  const DAY_SHORT = {Lundi:"Lun",Mardi:"Mar",Mercredi:"Mer",Jeudi:"Jeu",Vendredi:"Ven",Samedi:"Sam",Dimanche:"Dim"};
 
   const PRIORITY = [
     ["⭐⭐⭐⭐⭐","Épaules","Donnent un effet plus large et plus masculin."],
@@ -365,19 +406,73 @@
     "Plus de confiance en soi"
   ];
 
-  // ---------- Render static tabs ----------
-  document.getElementById('ex-list').innerHTML = EXERCISES.map(ex => `
-    <div class="ex-card">
-      <div class="ex-head">
-        <div>
-          <h3>${ex.name}</h3>
-          <span class="ex-tag">${ex.muscle}</span>
+  // ---------- Programme musculation par jour ----------
+  function jsToday(){
+    // JS: 0=dimanche...6=samedi -> on mappe vers nos clés françaises
+    const map = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+    return map[new Date().getDay()];
+  }
+
+  let selectedDay = jsToday();
+
+  function renderDayTabs(){
+    document.getElementById('day-tabs').innerHTML = DAY_ORDER.map(d => `
+      <button data-day="${d}" class="${d === selectedDay ? 'active' : ''}">${DAY_SHORT[d]}</button>
+    `).join('');
+  }
+
+  function renderDayContent(){
+    const day = PROGRAM[selectedDay];
+    const groupsEl = document.getElementById('day-groups');
+    const exListEl = document.getElementById('ex-list');
+    const restEl = document.getElementById('rest-card');
+
+    if(day.type === 'training'){
+      groupsEl.textContent = day.groups;
+      exListEl.style.display = '';
+      restEl.innerHTML = '';
+      exListEl.innerHTML = day.exercises.map(id => {
+        const ex = EXERCISES[id];
+        return `
+        <div class="ex-card">
+          <div class="ex-head">
+            <div>
+              <h3>${ex.name}</h3>
+              <span class="ex-tag">${ex.muscle}</span>
+            </div>
+            <div class="ex-sr">${ex.sets} x ${ex.reps}<small>SÉRIES x REPS</small></div>
+          </div>
+          <details class="ex-details"><summary>Comment faire l'exercice</summary><p>${ex.how}</p></details>
         </div>
-        <div class="ex-sr">${ex.sets} x ${ex.reps}<small>SÉRIES x REPS</small></div>
-      </div>
-      <details class="ex-details"><summary>Comment faire l'exercice</summary><p>${ex.how}</p></details>
-    </div>
-  `).join('') + '<p class="rest-note">Repos conseillé : 1 min 30 à 2 min entre les séries.</p>';
+      `;
+      }).join('') + '<p class="rest-note">Repos conseillé : 1 min 30 à 2 min entre les séries.</p>'
+        + (day.cardio ? '<div class="cardio-note">🏃 Cardio léger : 20 à 30 min de marche rapide, vélo ou corde à sauter, à la fin de la séance.</div>' : '');
+    } else {
+      groupsEl.textContent = '';
+      exListEl.style.display = 'none';
+      exListEl.innerHTML = '';
+      const icon = day.type === 'rest_active' ? '🚶' : '😴';
+      const title = day.type === 'rest_active' ? 'Repos actif' : 'Repos complet';
+      restEl.innerHTML = `
+        <div class="rest-card">
+          <span class="ic">${icon}</span>
+          <h3>${title}</h3>
+          <p>${day.text}</p>
+        </div>
+      `;
+    }
+  }
+
+  document.getElementById('day-tabs').addEventListener('click', (e) => {
+    const day = e.target.dataset.day;
+    if(!day) return;
+    selectedDay = day;
+    renderDayTabs();
+    renderDayContent();
+  });
+
+  renderDayTabs();
+  renderDayContent();
 
   document.getElementById('priority-body').innerHTML = PRIORITY.map(p => `
     <tr><td class="stars">${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td></tr>
