@@ -354,14 +354,24 @@
     curl: {name:"Curl biceps", sets:"4", reps:"10 à 12", muscle:"Biceps",
      how:"Un haltère dans chaque main, bras tendus le long du corps, coudes fixes contre le buste. Plie les coudes pour remonter les haltères vers les épaules sans balancer le dos, puis redescends en contrôlant jusqu'à extension complète."},
     triceps: {name:"Extensions triceps", sets:"4", reps:"10 à 12", muscle:"Triceps",
-     how:"Haltère tenu à deux mains au-dessus de la tête, bras tendus. Plie les coudes pour descendre le haltère derrière la tête en gardant les coudes fixes et proches des oreilles, puis repousse jusqu'à extension complète."}
+     how:"Haltère tenu à deux mains au-dessus de la tête, bras tendus. Plie les coudes pour descendre le haltère derrière la tête en gardant les coudes fixes et proches des oreilles, puis repousse jusqu'à extension complète."},
+    crunchs: {name:"Crunchs", sets:"4", reps:"15 à 20", muscle:"Abdominaux (haut)",
+     how:"Allongé sur le dos, genoux pliés, pieds au sol, mains derrière la tête ou croisées sur la poitrine. Décolle les épaules du sol en contractant les abdos, sans tirer sur la nuque, puis redescends en contrôlant sans reposer complètement la tête entre chaque répétition."},
+    releves_jambes: {name:"Relevés de jambes", sets:"3", reps:"12 à 15", muscle:"Abdominaux (bas)",
+     how:"Allongé sur le dos, jambes tendues, mains sous les fessiers ou à plat au sol pour stabiliser le bas du dos. Lève les jambes tendues jusqu'à la verticale en gardant le bas du dos plaqué au sol, puis redescends lentement sans les laisser toucher le sol."},
+    gainage_lateral: {name:"Gainage latéral", sets:"3", reps:"30 à 45 sec par côté", muscle:"Obliques",
+     how:"Allongé sur le côté, en appui sur un avant-bras aligné sous l'épaule, pieds l'un sur l'autre ou décalés pour l'équilibre. Soulève les hanches pour former une ligne droite de la tête aux pieds, sans laisser le bassin tomber, puis change de côté."},
+    russian_twist: {name:"Russian twist", sets:"3", reps:"20 (10 par côté)", muscle:"Obliques",
+     how:"Assis, buste légèrement incliné en arrière, pieds décollés du sol ou posés selon ton niveau. Mains jointes ou avec un poids léger, fais pivoter le buste d'un côté puis de l'autre en touchant le sol à côté des hanches, sans à-coups."},
+    mountain_climber: {name:"Mountain climbers", sets:"3", reps:"30 sec", muscle:"Abdominaux, cardio",
+     how:"Position de pompe, bras tendus, corps aligné. Ramène rapidement un genou vers la poitrine puis l'autre, comme une course sur place en position haute, en gardant le bassin stable et les abdos gainés tout le long du mouvement."}
   };
 
   const PROGRAM = {
     "Lundi":    { type:"training", groups:"Épaules · Dos · Haut des pectoraux · Cou", exercises:["tractions","dips","pompes","pike","lateral","shrugs","neck","plank"] },
     "Mardi":    { type:"training", groups:"Jambes · Abdominaux · Cardio léger", exercises:["squats","fentes","mollets","plank"], cardio:true },
     "Mercredi": { type:"training", groups:"Épaules · Dos · Haut des pectoraux · Cou", exercises:["tractions","dips","pompes","pike","lateral","shrugs","neck","plank"] },
-    "Jeudi":    { type:"rest_active", text:"Repos actif : marche, étirements et mobilité. Pas de séries ni de charges, juste de quoi faire circuler le sang et assouplir les muscles travaillés la veille." },
+    "Jeudi":    { type:"training", groups:"Abdominaux (séance complète)", exercises:["crunchs","releves_jambes","plank","gainage_lateral","russian_twist","mountain_climber"] },
     "Vendredi": { type:"training", groups:"Épaules · Dos · Haut des pectoraux · Cou", exercises:["tractions","dips","pompes","pike","lateral","shrugs","neck","plank"] },
     "Samedi":   { type:"training", groups:"Bras · Abdominaux · Cardio léger", exercises:["curl","triceps","plank"], cardio:true },
     "Dimanche": { type:"rest", text:"Repos complet. Aucune séance : c'est pendant le repos que les muscles se réparent et se développent." }
