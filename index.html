@@ -364,7 +364,13 @@
     russian_twist: {name:"Russian twist", sets:"3", reps:"20 (10 par côté)", muscle:"Obliques",
      how:"Assis, buste légèrement incliné en arrière, pieds décollés du sol ou posés selon ton niveau. Mains jointes ou avec un poids léger, fais pivoter le buste d'un côté puis de l'autre en touchant le sol à côté des hanches, sans à-coups."},
     mountain_climber: {name:"Mountain climbers", sets:"3", reps:"30 sec", muscle:"Abdominaux, cardio",
-     how:"Position de pompe, bras tendus, corps aligné. Ramène rapidement un genou vers la poitrine puis l'autre, comme une course sur place en position haute, en gardant le bassin stable et les abdos gainés tout le long du mouvement."}
+     how:"Position de pompe, bras tendus, corps aligné. Ramène rapidement un genou vers la poitrine puis l'autre, comme une course sur place en position haute, en gardant le bassin stable et les abdos gainés tout le long du mouvement."},
+    curl_marteau: {name:"Curl marteau", sets:"3", reps:"10 à 12", muscle:"Biceps, avant-bras",
+     how:"Un haltère dans chaque main, paumes tournées l'une vers l'autre (prise 'marteau'), bras le long du corps. Plie les coudes pour remonter les haltères vers les épaules sans tourner les poignets, puis redescends en contrôlant. Cette prise ajoute de l'épaisseur au bras en travaillant aussi l'avant-bras."},
+    pompes_diamant: {name:"Pompes diamant", sets:"3", reps:"8 à 12", muscle:"Triceps",
+     how:"En position de pompe, place les mains au sol l'une contre l'autre en formant un triangle avec les pouces et index. Descends la poitrine vers les mains en gardant les coudes proches du corps, puis repousse. Très efficace pour épaissir les triceps."},
+    curl_poignet: {name:"Curl poignet", sets:"3", reps:"15 à 20", muscle:"Avant-bras",
+     how:"Assis, avant-bras posés sur les cuisses ou un banc, poignets dans le vide, un haltère léger dans chaque main, paumes vers le haut. Plie uniquement les poignets pour remonter les haltères, puis redescends lentement. Termine ensuite paumes vers le bas pour travailler l'autre face de l'avant-bras."}
   };
 
   const PROGRAM = {
@@ -373,7 +379,7 @@
     "Mercredi": { type:"training", groups:"Épaules · Dos · Haut des pectoraux · Cou", exercises:["tractions","dips","pompes","pike","lateral","shrugs","neck","plank"] },
     "Jeudi":    { type:"training", groups:"Abdominaux (séance complète)", exercises:["crunchs","releves_jambes","plank","gainage_lateral","russian_twist","mountain_climber"] },
     "Vendredi": { type:"training", groups:"Épaules · Dos · Haut des pectoraux · Cou", exercises:["tractions","dips","pompes","pike","lateral","shrugs","neck","plank"] },
-    "Samedi":   { type:"training", groups:"Bras · Abdominaux · Cardio léger", exercises:["curl","triceps","plank"], cardio:true },
+    "Samedi":   { type:"training", groups:"Bras complet · Abdominaux · Cardio léger", exercises:["curl","curl_marteau","triceps","pompes_diamant","curl_poignet","plank"], cardio:true },
     "Dimanche": { type:"rest", text:"Repos complet. Aucune séance : c'est pendant le repos que les muscles se réparent et se développent." }
   };
   const DAY_ORDER = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
