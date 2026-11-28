@@ -179,6 +179,52 @@
   .goal-list li{padding:10px 0; border-bottom:1px solid var(--card-line); font-size:14px; display:flex; gap:10px;}
   .goal-list li::before{content:'✔'; color:var(--sage);}
   .duration-banner{background:linear-gradient(135deg, var(--card), var(--bg-elev)); border:1px solid var(--brass-dim); border-radius:var(--radius); padding:16px; font-size:13px; line-height:1.6; color:var(--text-dim); margin-bottom:18px;}
+nav.bottomnav{overflow-x:auto}
+nav.bottomnav::-webkit-scrollbar{display:none}
+nav.bottomnav button{flex:0 0 auto;min-width:64px}
+[data-theme=bordeaux]{--bg:#0d0809;--bg-elev:#170e10;--card:#1f1316;--card-line:#38212a;--brass:#b3202e;--brass-dim:#7a1420;--sage:#9c2a38;--text:#f1e6e6;--text-dim:#a58f92}
+[data-theme=foret]{--brass:#7fb069;--brass-dim:#4f7a3f;--sage:#5f9f7f}
+[data-theme=ocean]{--bg:#0e1418;--bg-elev:#141d24;--card:#19252e;--card-line:#273847;--brass:#4fa3d1;--brass-dim:#33708f;--sage:#3f8f9f}
+[data-theme=violet]{--bg:#120f18;--bg-elev:#1a1522;--card:#211b2b;--card-line:#342b45;--brass:#a77bd6;--brass-dim:#6e4f93;--sage:#8a6bb8}
+[data-theme=royal]{--bg:#0f0e0a;--bg-elev:#1a180f;--card:#221f12;--card-line:#3a3520;--brass:#e8c547;--brass-dim:#9c8530;--sage:#c9a227}
+[data-theme=mono]{--bg:#0b0b0b;--bg-elev:#151515;--card:#1c1c1c;--card-line:#303030;--brass:#f2f2f2;--brass-dim:#8a8a8a;--sage:#bdbdbd}
+.lvl-card{background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:18px;margin-bottom:18px}
+.lvl-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.lvl-badge{width:62px;height:62px;border-radius:50%;border:3px solid var(--brass);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--brass)}
+.lvl-top strong{font-family:'Bebas Neue',sans-serif;font-size:21px;display:block}
+.lvl-top span{font-size:12px;color:var(--text-dim)}
+.bar{height:10px;background:#333b34;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brass);width:0;transition:width .4s}
+.streak{margin-top:10px;font-size:13px;color:var(--text-dim)}
+.xp{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--brass)}
+.tier.locked{opacity:.45}
+.pf-card{border:1px solid var(--card-line);border-radius:var(--radius);overflow:hidden;margin-bottom:12px}
+.pf-banner{height:90px}
+.pf-body{padding:0 16px 16px;margin-top:-34px}
+.pf-avatar{width:68px;height:68px;border-radius:50%;border:3px solid var(--bg);background:var(--card) center/cover;display:flex;align-items:center;justify-content:center;font-size:28px}
+.pf-name{font-family:'Bebas Neue',sans-serif;font-size:24px;margin-top:6px}
+.pf-title{font-size:12px;color:var(--brass);font-family:'JetBrains Mono',monospace}
+.pf-body p{font-size:13.5px;margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--card);border:1px solid var(--card-line);color:var(--text-dim);border-radius:20px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:'Inter',sans-serif}
+.chip.on{background:var(--brass);border-color:var(--brass);color:#141414}
+.swatches{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.sw{aspect-ratio:1;border-radius:10px;border:2px solid transparent;cursor:pointer;font-size:12px;color:#fff}
+.sw.sel{border-color:var(--text)}
+.sw:disabled,.theme-btn:disabled{opacity:.35}
+.txt,select{width:100%;background:var(--bg-elev);border:1px solid var(--card-line);color:var(--text);border-radius:10px;padding:10px 12px;font-size:14px;font-family:'Inter',sans-serif}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.theme-btn{background:var(--card);border:1px solid var(--card-line);color:var(--text);border-radius:12px;padding:12px;text-align:left;cursor:pointer;font-family:'Inter',sans-serif}
+.theme-btn.sel{border-color:var(--brass)}
+.theme-btn small{display:block;color:var(--text-dim);font-size:11px;margin-top:3px}
+.vid{display:inline-block;margin:0 14px 14px;color:var(--brass);font-size:13px;font-weight:600;text-decoration:none}
+.btn:disabled{opacity:.4}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;overflow-y:auto;padding:20px 14px}
+.modal[hidden]{display:none}
+.modal-box{background:var(--bg-elev);border:1px solid var(--card-line);border-radius:var(--radius);padding:18px;max-width:480px;margin:0 auto}
+.modal-box h3{font-size:14px;margin:16px 0 6px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--brass);color:#141414;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -279,18 +325,47 @@
       </section>
     </div>
 
+    <div class="panel" data-panel="level"><section class="block">
+      <div class="lvl-card"><div class="lvl-top"><div class="lvl-badge" id="lvl-n">1</div><div><strong id="lvl-tier"></strong><span id="lvl-xp"></span></div></div><div class="bar"><i id="lvl-bar"></i></div><div class="streak" id="lvl-streak"></div></div>
+      <h2>⚔️ Quêtes du jour</h2><p class="subnote">Coche tes quêtes pour gagner de l'XP. Tout cocher = journée parfaite (bonus + série). Remises à zéro chaque jour.</p>
+      <ul class="checklist" id="quest-list"></ul>
+      <h2 style="margin-top:22px">🏅 Paliers</h2><div id="tier-list"></div>
+    </section></div>
+    <div class="panel" data-panel="profile"><section class="block">
+      <div class="pf-card" id="pf-card"><div class="pf-banner" id="pf-banner"></div><div class="pf-body"><div class="pf-avatar" id="pf-avatar"></div><div class="pf-name" id="pf-name-show"></div><div class="pf-title" id="pf-title-show"></div><p id="pf-bio-show"></p><div class="chips" id="pf-int-show"></div></div></div>
+      <button class="btn btn-ghost btn-block" id="pf-photo-btn">📷 Photo depuis la galerie</button><input type="file" id="pf-file" accept="image/*" hidden>
+      <h2 style="margin-top:20px">Pseudo</h2><input class="txt" id="pf-name" maxlength="20" placeholder="Ton pseudo">
+      <h2 style="margin-top:20px">Bio</h2><textarea id="pf-bio" maxlength="160" placeholder="Qui es-tu ?"></textarea>
+      <button class="btn btn-brass btn-block" id="pf-bio-save">Enregistrer la bio</button><p class="subnote" id="pf-msg" style="margin-top:8px"></p>
+      <h2>Titre</h2><select id="pf-title"></select>
+      <h2 style="margin-top:20px">Bannière</h2><div class="swatches" id="pf-banners"></div>
+      <h2 style="margin-top:20px">Fond de profil</h2><div class="swatches" id="pf-bgs"></div>
+      <h2 style="margin-top:20px">Centres d'intérêt (8 max)</h2><div class="chips" id="pf-ints"></div>
+      <div class="info-card" style="margin-top:20px"><h3>🌍 Classement mondial · 👥 Amis &amp; chat</h3><p>Ces fonctions demandent un serveur en ligne : elles arriveront avec la version publiée sur les stores.</p></div>
+    </section></div>
+    <div class="panel" data-panel="settings">
+      <section class="block"><h2>🎨 Thèmes</h2><p class="subnote">Se débloquent en montant de niveau.</p><div class="theme-grid" id="theme-grid"></div></section>
+      <section class="block"><h2>🔔 Rappels</h2><p class="subnote">Rappel de séance ou de jour de repos à l'heure choisie. Les navigateurs sans serveur limitent les rappels : ils arrivent tant que l'app peut tourner en arrière-plan.</p>
+        <div class="add-row"><input type="time" id="notif-time" class="txt" value="18:00"><button class="btn btn-brass" id="notif-btn">Activer</button></div></section>
+      <section class="block"><h2>🎯 Mes séances</h2><p class="subnote">Refaire le questionnaire remplace ton programme de la semaine.</p><button class="btn btn-ghost btn-block" id="quiz-redo">Refaire le questionnaire</button></section>
+    </div>
   </main>
 
   <nav class="bottomnav">
     <button data-tab="today" class="active"><span class="ic">🏠</span><span class="lb">Aujourd'hui</span></button>
+    <button data-tab="level"><span class="ic">🏆</span><span class="lb">Niveau</span></button>
     <button data-tab="muscu"><span class="ic">💪</span><span class="lb">Muscu</span></button>
     <button data-tab="soins"><span class="ic">🧴</span><span class="lb">Soins</span></button>
     <button data-tab="food"><span class="ic">🍽️</span><span class="lb">Alim.</span></button>
     <button data-tab="suivi"><span class="ic">📈</span><span class="lb">Suivi</span></button>
     <button data-tab="goals"><span class="ic">🎯</span><span class="lb">Objectifs</span></button>
+    <button data-tab="profile"><span class="ic">👤</span><span class="lb">Profil</span></button>
+    <button data-tab="settings"><span class="ic">⚙️</span><span class="lb">Réglages</span></button>
   </nav>
 </div>
 
+<div id="toast"></div>
+<div id="quiz" class="modal" hidden><div class="modal-box" id="quiz-box"></div></div>
 <script>
 (function(){
   const todayStr = () => {
@@ -448,7 +523,7 @@
       exListEl.style.display = '';
       restEl.innerHTML = '';
       exListEl.innerHTML = day.exercises.map(id => {
-        const ex = EXERCISES[id];
+        const ex = Object.assign({}, EXERCISES[id], day.ov && day.ov[id] ? {sets:day.ov[id][0], reps:day.ov[id][1]} : {});
         return `
         <div class="ex-card">
           <div class="ex-head">
@@ -458,7 +533,7 @@
             </div>
             <div class="ex-sr">${ex.sets} x ${ex.reps}<small>SÉRIES x REPS</small></div>
           </div>
-          <details class="ex-details"><summary>Comment faire l'exercice</summary><p>${ex.how}</p></details>
+          <details class="ex-details"><summary>Comment faire l'exercice</summary><p>${ex.how}</p><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.name+' exercice tutoriel')}">▶ Voir une vidéo</a></details>
         </div>
       `;
       }).join('') + '<p class="rest-note">Repos conseillé : 1 min 30 à 2 min entre les séries.</p>'
@@ -641,9 +716,148 @@
     renderLogs();
   }
 
+  // ===== v2 : niveaux, quêtes, profil, réglages, questionnaire =====
+  const $ = id => document.getElementById(id), pad = n => String(n).padStart(2,'0');
+  const dstr = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const yStr = () => dstr(new Date(Date.now()-864e5));
+  let LEGACY = false;
+  try{ LEGACY = !!(localStorage.getItem('checklist-state')||localStorage.getItem('checklist-items')||localStorage.getItem('suivi-logs')); }catch(e){}
+  const TIERS=["Recrue","Initié","Régulier","Athlète","Confirmé","Expert","Élite","Champion","Légende","Titan"];
+  const need=l=>25*(l-1)*l, lvlOf=xp=>Math.min(100,Math.floor((-1+Math.sqrt(1+4*xp/25))/2)+1), tierOf=l=>Math.min(9,Math.floor((l-1)/10));
+  const THEMES=[["","Laiton",1],["bordeaux","Bordeaux & Noir",5],["foret","Forêt",10],["ocean","Océan",20],["violet","Violet",30],["royal","Or royal",50],["mono","Monochrome",70]];
+  const QUESTS=[["q1","💧 Boire 2 L d'eau",15],["q2","🧴 Routine peau matin + soir",20],["q3","🍽️ Repas avec protéines",20],["q4","💪 Séance faite (ou repos respecté)",40],["q5","😴 Coucher à heure régulière",15],["q6","🚶 20 min de marche minimum",15]];
+  const TITLES=[["Nouveau",1],["Motivé",3],["Régulier",8],["Machine",12],["Discipliné",18],["Guerrier",25],["Inarrêtable",32],["Pilier de la salle",40],["Légende vivante",55],["Titan",70],["Mythe",85],["Intouchable",100]];
+  const INTS=["🏋️ Muscu","🏃 Course","🥊 Boxe","⚽ Foot","🏀 Basket","🧘 Yoga","🚴 Vélo","🏊 Natation","🎮 Jeux vidéo","🎵 Musique","🎬 Films","📚 Lecture","🍳 Cuisine","✈️ Voyage","🚗 Voitures","📸 Photo","🎨 Dessin","💻 Code","🐶 Animaux","🌿 Nature","🧗 Escalade","🥋 Arts martiaux","🛹 Skate","🎧 Podcasts","☕ Café","🌙 Nuit","🧠 Développement perso","🍣 Sushi","🎤 Chant","🏔️ Randonnée"];
+  const HUES=[0,20,40,60,90,130,160,190,210,240,270,300,330,350];
+  const BANNERS=[...HUES.map(h=>`linear-gradient(120deg,hsl(${h} 60% 30%),hsl(${(h+40)%360} 70% 45%))`),...HUES.map(h=>`linear-gradient(200deg,#111,hsl(${h} 65% 38%))`),...HUES.map(h=>`radial-gradient(circle at 20% 20%,hsl(${h} 70% 50%),hsl(${(h+60)%360} 50% 18%))`)];
+  const BGS=[...HUES.map(h=>`hsl(${h} 25% 14%)`),...HUES.map(h=>`linear-gradient(160deg,hsl(${h} 30% 12%),hsl(${(h+30)%360} 35% 20%))`)];
+  let G={xp:0,streak:0,last:''}, Q={date:'',done:{},bonus:false}, P={name:'',bio:'',photo:'',title:0,banner:0,bg:0,ints:[]}, S={theme:'',notif:false,time:'18:00',lastN:''};
+
+  // --- Exercices supplémentaires + métadonnées (groupe, matériel : 0 aucun, 1 haltères/barre, 2 salle) ---
+  Object.assign(EXERCISES,{
+    pompes_classiques:{name:"Pompes classiques",sets:"3",reps:"10 à 15",muscle:"Pectoraux, triceps",how:"Mains un peu plus larges que les épaules, corps gainé de la tête aux talons. Descends la poitrine près du sol, coudes à environ 45° du buste, puis repousse sans creuser le dos."},
+    rowing_haltere:{name:"Rowing haltère",sets:"3",reps:"10 à 12",muscle:"Dos",how:"Un genou et une main sur un banc, dos plat, haltère dans l'autre main. Tire le coude vers la hanche en serrant l'omoplate, puis redescends lentement."},
+    rowing_inverse:{name:"Rowing inversé (sous une table)",sets:"3",reps:"8 à 12",muscle:"Dos, biceps",how:"Allonge-toi sous une table solide, saisis le bord, corps gainé, talons au sol. Tire la poitrine vers le bord en serrant les omoplates, puis redescends en contrôlant."},
+    developpe_couche:{name:"Développé couché",sets:"4",reps:"8 à 10",muscle:"Pectoraux",how:"Allongé sur un banc, pieds au sol, barre ou haltères au-dessus de la poitrine. Descends vers le milieu de la poitrine, coudes à 45°, puis pousse jusqu'à extension."},
+    developpe_militaire:{name:"Développé militaire",sets:"4",reps:"8 à 10",muscle:"Épaules",how:"Debout ou assis, haltères ou barre à hauteur d'épaules, abdos serrés. Pousse au-dessus de la tête jusqu'à extension sans cambrer le dos, puis redescends lentement."},
+    squat_bulgare:{name:"Squat bulgare",sets:"3",reps:"8 à 12 par jambe",muscle:"Cuisses, fessiers",how:"Pied arrière posé sur un banc ou une chaise, pied avant à 60-80 cm. Descends en pliant la jambe avant jusqu'à la cuisse parallèle au sol, puis remonte par le talon."},
+    souleve_terre_roumain:{name:"Soulevé de terre roumain",sets:"3",reps:"10 à 12",muscle:"Ischios, fessiers",how:"Haltères ou barre devant les cuisses, genoux légèrement fléchis. Pousse les hanches vers l'arrière, dos plat, jusqu'à sentir l'étirement derrière les cuisses, puis remonte en serrant les fessiers."},
+    pont_fessier:{name:"Pont fessier",sets:"3",reps:"15",muscle:"Fessiers",how:"Dos au sol, genoux pliés, pieds à plat. Pousse les hanches vers le haut jusqu'à aligner genoux, hanches et épaules, serre les fessiers en haut, puis redescends."},
+    presse_jambes:{name:"Presse à cuisses",sets:"4",reps:"10 à 12",muscle:"Cuisses, fessiers",how:"Dos bien appuyé, pieds à largeur d'épaules sur la plateforme. Descends jusqu'à environ 90° aux genoux sans décoller le bassin, puis pousse sans verrouiller les genoux."},
+    tirage_vertical:{name:"Tirage vertical",sets:"4",reps:"10 à 12",muscle:"Dos",how:"Assis, cuisses calées, prise un peu plus large que les épaules. Tire la barre vers le haut de la poitrine en serrant les omoplates, puis remonte lentement."},
+    oiseau:{name:"Oiseau (épaules arrière)",sets:"3",reps:"12 à 15",muscle:"Épaules arrière",how:"Buste penché en avant, dos plat, haltères légers, coudes légèrement pliés. Écarte les bras sur les côtés jusqu'à hauteur d'épaules en serrant les omoplates, puis redescends lentement."},
+    dips_banc:{name:"Dips sur banc",sets:"3",reps:"10 à 15",muscle:"Triceps",how:"Mains sur le bord d'un banc ou d'une chaise derrière toi, jambes tendues ou pliées. Plie les coudes jusqu'à environ 90° en gardant le dos proche du banc, puis repousse."}
+  });
+  const META={tractions:['pull',1],dips:['push',1],pompes:['push',0],pike:['shoulders',0],lateral:['shoulders',1],shrugs:['pull',1],neck:['shoulders',0],plank:['core',0],squats:['legs',0],fentes:['legs',0],mollets:['legs',0],curl:['arms',1],triceps:['arms',1],crunchs:['core',0],releves_jambes:['core',0],gainage_lateral:['core',0],russian_twist:['core',0],mountain_climber:['core',0],curl_marteau:['arms',1],pompes_diamant:['arms',0],curl_poignet:['arms',1],pompes_classiques:['push',0],rowing_haltere:['pull',1],rowing_inverse:['pull',0],developpe_couche:['push',2],developpe_militaire:['shoulders',1],squat_bulgare:['legs',0],souleve_terre_roumain:['legs',1],pont_fessier:['legs',0],presse_jambes:['legs',2],tirage_vertical:['pull',2],oiseau:['shoulders',1],dips_banc:['arms',0]};
+  const GN={push:'Pectoraux',pull:'Dos',legs:'Jambes',core:'Abdos',arms:'Bras',shoulders:'Épaules'};
+
+  // --- Toast, XP, niveaux ---
+  function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3400);}
+  function addXp(d){const a=lvlOf(G.xp);G.xp=Math.max(0,G.xp+d);const b=lvlOf(G.xp);storageSet('gu-state',G);
+    if(b>a){const th=THEMES.find(t=>t[2]>a&&t[2]<=b);toast('🎉 Niveau '+b+' · '+TIERS[tierOf(b)]+(th?' · thème « '+th[1]+' » débloqué !':''));}renderLevel();}
+  function renderLevel(){const l=lvlOf(G.xp),a=need(l),b=need(l+1);
+    $('lvl-n').textContent=l;$('lvl-tier').textContent='Palier '+(tierOf(l)+1)+' · '+TIERS[tierOf(l)];
+    $('lvl-xp').textContent=l>=100?G.xp+' XP · niveau max':(G.xp-a)+' / '+(b-a)+' XP vers le niveau '+(l+1);
+    $('lvl-bar').style.width=(l>=100?100:Math.round((G.xp-a)/(b-a)*100))+'%';
+    $('lvl-streak').textContent='🔥 Série : '+G.streak+' jour'+(G.streak>1?'s':'');
+    $('quest-list').innerHTML=QUESTS.map(q=>`<li class="${Q.done[q[0]]?'done':''}"><button class="chk ${Q.done[q[0]]?'checked':''}" data-q="${q[0]}"></button><label data-q="${q[0]}">${q[1]}</label><span class="xp">+${q[2]}</span></li>`).join('');
+    $('tier-list').innerHTML=TIERS.map((n,i)=>`<div class="info-card tier ${tierOf(l)>=i?'':'locked'}"><h3>${tierOf(l)>=i?'✅':'🔒'} ${n}</h3><p>Niveaux ${i*10+1} à ${i*10+10}</p></div>`).join('');
+    renderThemes();renderProfile();}
+  $('quest-list').addEventListener('click',e=>{const id=e.target.dataset.q;if(!id)return;const q=QUESTS.find(x=>x[0]===id);
+    Q.done[id]=!Q.done[id];storageSet('quests-state',Q);addXp(Q.done[id]?q[2]:-q[2]);
+    if(QUESTS.every(x=>Q.done[x[0]])&&!Q.bonus){Q.bonus=true;G.streak=(G.last===yStr())?G.streak+1:1;G.last=todayStr();storageSet('quests-state',Q);addXp(50+5*Math.min(G.streak,10));toast('🔥 Journée parfaite ! Série de '+G.streak);}});
+
+  // --- Thèmes ---
+  function applyTheme(){document.documentElement.setAttribute('data-theme',S.theme||'');}
+  function renderThemes(){const l=lvlOf(G.xp);$('theme-grid').innerHTML=THEMES.map(t=>`<button class="theme-btn ${S.theme===t[0]?'sel':''}" data-th="${t[0]}" ${l<t[2]?'disabled':''}><b>${t[1]}</b><small>${l<t[2]?'🔒 Niveau '+t[2]:'Débloqué'}</small></button>`).join('');}
+  $('theme-grid').addEventListener('click',e=>{const b=e.target.closest('.theme-btn');if(!b||b.disabled)return;S.theme=b.dataset.th;storageSet('settings',S);applyTheme();renderThemes();});
+
+  // --- Modération du texte (filtre local) ---
+  const SUB=['connard','connasse','salope','salaud','putain','encule','batard','tapette','negre','nigger','nigga','bougnoul','youpin','chinetoque','fuck','bitch','whore','slut','pedophile','porno','nazi','hitler','terroriste'];
+  const TOK=['pute','nique','ntm','fdp','pd','merde','bite','chatte','sexe','viol','dick','cunt','shit','pussy','pede','porn','kys'];
+  function bad(txt){const n=txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[@4]/g,'a').replace(/0/g,'o').replace(/[1!]/g,'i').replace(/3/g,'e').replace(/[5$]/g,'s');
+    const toks=n.split(/[^a-z]+/),col=n.replace(/[^a-z]/g,'');
+    return SUB.some(w=>col.includes(w))||toks.some(t=>TOK.includes(t))||/(https?:|www\.|\.com|\.fr|\.net)/.test(n)||/\d{8,}/.test(txt.replace(/[\s.\-]/g,''));}
+
+  // --- Profil ---
+  function renderProfile(){const l=lvlOf(G.xp);
+    $('pf-banner').style.background=BANNERS[P.banner]||BANNERS[0];$('pf-card').style.background=BGS[P.bg]||BGS[0];
+    $('pf-avatar').style.backgroundImage=P.photo?`url(${P.photo})`:'none';$('pf-avatar').textContent=P.photo?'':'💪';
+    $('pf-name-show').textContent=P.name||'Ton pseudo';$('pf-title-show').textContent=TITLES[P.title||0][0]+' · Niv. '+l;
+    $('pf-bio-show').textContent=P.bio||'Ajoute une bio ci-dessous.';
+    $('pf-int-show').innerHTML=(P.ints||[]).map(i=>`<span class="chip on">${INTS[i]}</span>`).join('');
+    $('pf-title').innerHTML=TITLES.map((t,i)=>`<option value="${i}" ${l<t[1]?'disabled':''} ${(P.title||0)==i?'selected':''}>${t[0]}${l<t[1]?' 🔒 niv. '+t[1]:''}</option>`).join('');
+    $('pf-banners').innerHTML=BANNERS.map((b,i)=>`<button class="sw ${P.banner==i?'sel':''}" data-b="${i}" style="background:${b}" ${i>=8+l?'disabled':''}>${i>=8+l?'🔒':''}</button>`).join('');
+    $('pf-bgs').innerHTML=BGS.map((b,i)=>`<button class="sw ${P.bg==i?'sel':''}" data-g="${i}" style="background:${b}" ${i>=6+l?'disabled':''}>${i>=6+l?'🔒':''}</button>`).join('');
+    $('pf-ints').innerHTML=INTS.map((t,i)=>`<button class="chip ${(P.ints||[]).includes(i)?'on':''}" data-i="${i}">${t}</button>`).join('');}
+  const saveP=()=>{storageSet('profile',P);renderProfile();};
+  document.querySelector('[data-panel="profile"]').addEventListener('click',e=>{const d=e.target.closest('button');if(!d||d.disabled)return;
+    if(d.dataset.b!==undefined){P.banner=+d.dataset.b;saveP();}
+    else if(d.dataset.g!==undefined){P.bg=+d.dataset.g;saveP();}
+    else if(d.dataset.i!==undefined){const i=+d.dataset.i,k=P.ints.indexOf(i);if(k>=0)P.ints.splice(k,1);else if(P.ints.length<8)P.ints.push(i);else toast('8 centres d\'intérêt maximum');saveP();}});
+  $('pf-title').onchange=e=>{P.title=+e.target.value;saveP();};
+  $('pf-name').onchange=e=>{if(bad(e.target.value)){e.target.value='';P.name='';$('pf-msg').textContent='⚠️ Pseudo inapproprié supprimé. Choisis-en un autre.';}else{P.name=e.target.value.trim();$('pf-msg').textContent='';}saveP();};
+  $('pf-bio-save').onclick=()=>{const v=$('pf-bio').value.trim();if(bad(v)){$('pf-bio').value='';P.bio='';$('pf-msg').textContent='⚠️ Bio inappropriée supprimée. Écris-en une autre.';}else{P.bio=v;$('pf-msg').textContent='✅ Bio enregistrée.';}saveP();};
+  $('pf-photo-btn').onclick=()=>$('pf-file').click();
+  $('pf-file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);P.photo=c.toDataURL('image/jpeg',.8);saveP();};im.src=r.result;};r.readAsDataURL(f);};
+
+  // --- Rappels ---
+  async function notify(t,b){try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)reg.showNotification(t,{body:b,icon:'icon-192.png'});else new Notification(t,{body:b});}catch(e){}}
+  function remind(){if(!S.notif||!('Notification' in window)||Notification.permission!=='granted')return;const n=new Date(),[h,m]=S.time.split(':').map(Number),diff=n.getHours()*60+n.getMinutes()-(h*60+m);
+    if(diff>=0&&diff<20&&S.lastN!==todayStr()){S.lastN=todayStr();storageSet('settings',S);const d=PROGRAM[jsToday()];
+      notify(d.type==='training'?"💪 C'est l'heure de ta séance":'😴 Jour de repos',d.type==='training'?d.groups:"Récupère bien, c'est là que tu progresses.");}}
+  setInterval(remind,30000);
+  function renderSettings(){$('notif-btn').textContent=S.notif?'Désactiver':'Activer';$('notif-time').value=S.time;}
+  $('notif-btn').onclick=async()=>{if(!('Notification' in window)){toast('Notifications non supportées ici');return;}
+    if(!S.notif){const p=await Notification.requestPermission();if(p!=='granted'){toast('Autorise les notifications dans Chrome');return;}S.notif=true;}else S.notif=false;
+    storageSet('settings',S);renderSettings();};
+  $('notif-time').onchange=e=>{S.time=e.target.value||'18:00';S.lastN='';storageSet('settings',S);};
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+  // --- Questionnaire + générateur de séances ---
+  let QZ={days:[],goal:'glow',eq:0,lv:0,cancel:false};
+  function openQuiz(cancel){QZ={days:[],goal:'glow',eq:0,lv:0,cancel:!!cancel};drawQuiz();$('quiz').hidden=false;}
+  function drawQuiz(){const opt=(k,a)=>a.map(x=>`<button class="chip ${QZ[k]===x[0]?'on':''}" data-k="${k}" data-v="${x[0]}">${x[1]}</button>`).join('');
+    $('quiz-box').innerHTML=`<h2>🎯 Crée tes séances</h2><p class="subnote">4 questions, et ta semaine est générée.</p>
+      <h3>Quels jours veux-tu t'entraîner ?</h3><p class="subnote">Choisis seulement ceux qui te conviennent (1 à 6).</p>
+      <div class="chips">${DAY_ORDER.map(d=>`<button class="chip ${QZ.days.includes(d)?'on':''}" data-d="${d}">${DAY_SHORT[d]}</button>`).join('')}</div>
+      <h3>Ton objectif</h3><div class="chips">${opt('goal',[['glow','✨ Silhouette large'],['masse','💪 Prendre du muscle'],['force','🏋️ Force'],['fat','🔥 Perdre du gras'],['endu','🏃 Endurance']])}</div>
+      <h3>Ton matériel</h3><div class="chips">${opt('eq',[[0,'Aucun'],[1,'Haltères / barre de traction'],[2,'Salle complète']])}</div>
+      <h3>Ton niveau</h3><div class="chips">${opt('lv',[[0,'Débutant'],[1,'Intermédiaire'],[2,'Avancé']])}</div>
+      <button class="btn btn-brass btn-block" id="quiz-go" ${QZ.days.length?'':'disabled'}>Générer ma semaine</button>
+      ${QZ.cancel?'<button class="btn btn-ghost btn-block" id="quiz-x">Annuler</button>':''}`;}
+  $('quiz-box').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+    if(b.dataset.d){const i=QZ.days.indexOf(b.dataset.d);if(i>=0)QZ.days.splice(i,1);else if(QZ.days.length<6)QZ.days.push(b.dataset.d);drawQuiz();}
+    else if(b.dataset.k){QZ[b.dataset.k]=isNaN(b.dataset.v)?b.dataset.v:+b.dataset.v;drawQuiz();}
+    else if(b.id==='quiz-go')generate();else if(b.id==='quiz-x')$('quiz').hidden=true;});
+  $('quiz-redo').onclick=()=>openQuiz(true);
+  function generate(){const {days,goal,eq,lv}=QZ,n=days.length,sets=[3,4,4][lv],reps={force:'5 à 8',masse:'8 à 12',glow:'10 à 15',fat:'12 à 15',endu:'15 à 20'}[goal];
+    let T=n<=3?[['push','pull','legs','core']]:n===4?[['push','pull','shoulders','arms'],['legs','core']]:[['push','shoulders','arms'],['pull','arms','core'],['legs','core']];
+    if(goal==='glow'&&n<=3)T=[['push','pull','shoulders','legs','core']];
+    const out={};let si=0;
+    DAY_ORDER.forEach((d,i)=>{if(days.includes(d)){const g=T[si%T.length],k=g.length<=3?2:1,used=[];
+        g.forEach(grp=>{const c=Object.keys(EXERCISES).filter(id=>META[id]&&META[id][0]===grp&&META[id][1]<=eq);for(let j=0;j<k&&j<c.length;j++){const id=c[(si+j)%c.length];if(!used.includes(id))used.push(id);}});
+        const ov={};used.forEach(id=>{if(META[id][0]!=='core')ov[id]=[sets,reps];});
+        out[d]={type:'training',groups:g.map(x=>GN[x]).join(' · '),exercises:used,ov,cardio:goal==='fat'||goal==='endu'};si++;}
+      else out[d]=days.includes(DAY_ORDER[(i+6)%7])?{type:'rest_active',text:'Repos actif : marche, étirements et mobilité.'}:{type:'rest',text:'Repos complet : tes muscles se développent pendant la récupération.'};});
+    Object.assign(PROGRAM,out);storageSet('program',out);storageSet('onboarded',{done:1});renderDayContent();$('quiz').hidden=true;toast('✅ Ta semaine est prête (onglet Muscu)');}
+
+  async function initV2(){
+    G=await storageGet('gu-state',G);Q=await storageGet('quests-state',Q);
+    if(Q.date!==todayStr()){Q={date:todayStr(),done:{},bonus:false};storageSet('quests-state',Q);}
+    if(G.last&&G.last!==todayStr()&&G.last!==yStr()&&G.streak){G.streak=0;storageSet('gu-state',G);}
+    P=await storageGet('profile',P);S=await storageGet('settings',S);
+    $('pf-name').value=P.name||'';$('pf-bio').value=P.bio||'';
+    const pr=await storageGet('program',null);if(pr){Object.assign(PROGRAM,pr);renderDayContent();}
+    applyTheme();renderLevel();renderSettings();
+    const ob=await storageGet('onboarded',null);
+    if(!ob){if(LEGACY)storageSet('onboarded',{legacy:1});else openQuiz(false);}
+  }
+
   // ---------- Init ----------
   initChecklist();
   initLogs();
+  initV2();
 })();
 </script>
 </body>
